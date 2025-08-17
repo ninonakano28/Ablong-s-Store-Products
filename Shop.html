@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Ablong's Store Products</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    input {
+      padding: 8px;
+      width: 100%;
+      margin-bottom: 15px;
+      font-size: 16px;
+    }
+    ul { list-style: none; padding: 0; }
+    li {
+      padding: 8px;
+      cursor: pointer;
+      border-bottom: 1px solid #ccc;
+    }
+    li:hover { background-color: #f0f0f0; }
+    #price {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h2>Ablong's Store Products</h2>
+  
+  <!-- Search Bar -->
+  <input type="text" id="searchBar" placeholder="Search product...">
+  
+  <ul id="productList">
+    <li data-price="10">Apple</li>
+    <li data-price="5">Banana</li>
+    <li data-price="8">Orange</li>
+    <li data-price="15">Mango</li>
+    <li data-price="12">Grapes</li>
+    <li data-price="9">Mighty Green</li>
+    <li data-price="20">Watermelon</li>
+  </ul>
+  
+  <div id="price">Select a product to see the price</div>
+
+  <script>
+    // Show price when clicking item
+    document.querySelectorAll("#productList li").forEach(item => {
+      item.addEventListener("click", () => {
+        document.getElementById("price").innerText =
+          item.innerText + " = ₱" + item.getAttribute("data-price");
+      });
+    });
+
+    // Search filter
+    document.getElementById("searchBar").addEventListener("keyup", function() {
+      let filter = this.value.toLowerCase();
+      let items = document.querySelectorAll("#productList li");
+
+      items.forEach(item => {
+        let text = item.innerText.toLowerCase();
+        item.style.display = text.includes(filter) ? "" : "none";
+      });
+    });
+  </script>
+</body>
+</html>
